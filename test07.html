@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Shift Scheduler - Data Privacy</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #0f172a;
+            color: #f1f5f9;
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #38bdf8;
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        p.subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+        .flow-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin: 30px 0;
+        }
+        .step-box {
+            background-color: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            padding: 14px 20px;
+            width: 100%;
+            text-align: center;
+            font-weight: 500;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .step-box.sensitive {
+            border-color: #f43f5e;
+            background-color: rgba(244, 63, 94, 0.05);
+            color: #fda4af;
+        }
+        .step-box.secure {
+            border-color: #38bdf8;
+            background-color: rgba(56, 189, 248, 0.05);
+            color: #bae6fd;
+        }
+        .step-box.ai {
+            border-color: #10b981;
+            background-color: rgba(16, 185, 129, 0.05);
+            color: #a7f3d0;
+        }
+        .arrow {
+            font-size: 1.2rem;
+            color: #64748b;
+        }
+        .info-card {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 30px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+        h2 {
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+            color: #f8fafc;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 12px;
+        }
+        strong {
+            color: #38bdf8;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Smart Shift Scheduler</h1>
+    <p class="subtitle">สถาปัตยกรรมและกลไกป้องกันข้อมูลพนักงานรั่วไหลไปหา AI</p>
+
+    <!-- Simple Flow Architecture Diagram -->
+    <div class="flow-container">
+        <div class="step-box sensitive">1. ฐานข้อมูลบริษัท (เก็บข้อมูลจริง เช่น ชื่อพนักงาน, เงินเดือนจริง)</div>
+        <div class="arrow">⬇️ ส่งข้อมูลดิบของพนักงาน</div>
+        <div class="step-box secure">2. ตัวกรองข้อมูลลับ (ตัดชื่อออก ➡️ เปลี่ยนเป็นรหัสสุ่ม ➡️ แปลงเงินเดือนเป็นอัตราส่วน)</div>
+        <div class="arrow">⬇️ ส่งรหัสสุ่ม + ดัชนีเปรียบเทียบค่าแรง</div>
+        <div class="step-box ai">3. AI Engine (ประมวลผลวางแผนเพื่อประหยัด OT)</div>
+        <div class="arrow">⬇️ ส่งผลลัพธ์การจัดกะคืนมา (แสดงผลเป็นรหัสสุ่ม)</div>
+        <div class="step-box secure">4. ตัวกรองข้อมูลลับ (นำรหัสสุ่มกลับมาจับคู่กับชื่อจริง)</div>
+        <div class="arrow">⬇️</div>
+        <div class="step-box">5. ตารางเวรการทำงานที่สมบูรณ์แสดงชื่อจริงพนักงาน</div>
+    </div>
+
+    <!-- Simple Data Privacy Explanations -->
+    <div class="info-card">
+        <h2>สรุปวิธีกรรมบังไม่ให้ข้อมูลรั่วไหลหา AI</h2>
+        <hr style="border: 0; border-top: 1px solid #334155; margin-bottom: 15px;">
+        <ul>
+            <li><strong>การถอดตัวตนพนักงาน (Anonymization):</strong> ก่อนส่งข้อมูลไปหา AI ระบบจะคัดข้อมูลอย่าง ชื่อ นามสกุล เบอร์โทร และรหัสพนักงานจริงออก แล้วแทนที่ด้วยรหัสสุ่ม (เช่น UUID) AI จะรู้แค่ว่ามีพนักงานรหัสสมมติที่ต้องเข้างาน แต่จะไม่รู้เลยว่าเป็นใคร</li>
+            <li><strong>สิทธิ์ข้อมูลแบบใช้แล้วลบทันที (Zero Retention):</strong> เลือกใช้โมเดลผ่าน API ระดับ Enterprise ที่มีข้อตกลงว่าจะลบข้อมูลทิ้งทันทีหลังจัดกะเสร็จ (ไม่เอาไปใช้เทรนหรือจดจำต่อ) หรือติดตั้ง AI Model ภายในวงแลนระบบของบริษัทเอง (Self-Hosted)</li>
+        </ul>
+    </div>
+
+</body>
+</html>
